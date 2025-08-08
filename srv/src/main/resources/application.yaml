@@ -1,0 +1,67 @@
+spring:
+  web:
+    resources:
+      static-locations: file:./app/
+  config:
+    activate:
+      on-profile: default
+  sql:
+    init:
+      schema-locations: classpath:schema-h2.sql
+      platform: h2
+cds:
+  security:
+    authorization:
+      ams:
+        test-sources: ''
+    mock:
+      users:
+        bob:
+          roles:
+          - support
+        alice:
+          roles:
+          - admin
+          - support
+        admin:
+          password: admin
+          roles:
+          - admin  
+  data-source:
+    auto-config:
+      enabled: false
+    csv-paths:
+    - "db/data/**"
+    - "../db/data/**"
+    - "srv/external/data/**"
+    - "../srv/external/data/**"
+  remote:
+    services:
+      '[API_BUSINESS_PARTNER]':
+        destination:
+          name: API_BUSINESS_PARTNER
+        type: odata-v2
+management:
+  endpoint:
+    health:
+      show-components: always
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  health:
+    defaults:
+      enabled: false
+    ping:
+      enabled: true
+    db:
+      enabled: true
+logging:
+  level:
+    com:
+      sap:
+        cloud:
+          security:
+            ams: DEBUG

@@ -1,0 +1,15 @@
+{
+  "cdsc": {
+    "draftMessages": true
+  },
+  "requires": {
+    "[production]": {
+      "db": "hana",
+      "auth": {
+        "kind": "ias"
+      }
+    },
+    "destinations": true,
+    "html5-runtime": true
+  }
+}
